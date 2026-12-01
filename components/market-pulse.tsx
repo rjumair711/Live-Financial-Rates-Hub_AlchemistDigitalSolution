@@ -55,8 +55,9 @@ function SummaryCard({ rate, icon, label }: { rate: MarketRate; icon: React.Reac
 }
 
 function Sparkline({ up, seed }: { up: boolean; seed: number }) {
-  const values = Array.from({ length: 12 }, (_, i) => Number((18 + Math.sin(i * 1.3 + seed) * 7 + Math.cos(i * 0.5 + seed) * (up ? 4 : -4) + i * (up ? 0.7 : -0.4)).toFixed(2)))
-  return <svg className={`sparkline ${up ? "up" : "down"}`} viewBox="0 0 88 28" aria-hidden="true"><polyline points={values.map((v, i) => `${i * 8},${Number((28 - v).toFixed(2))}`).join(" ")} /></svg>
+  const offsets = [0, 6, 4, -3, -6, -2, 3, 5, 1, -4, -5, 2]
+  const values = Array.from({ length: 12 }, (_, i) => 18 + offsets[(i + seed) % offsets.length] + (up ? Math.floor(i / 3) : -Math.floor(i / 3)))
+  return <svg className={`sparkline ${up ? "up" : "down"}`} viewBox="0 0 88 28" aria-hidden="true"><polyline points={values.map((v, i) => `${i * 8},${28 - v}`).join(" ")} /></svg>
 }
 
 function PerformanceChart({ initial = "Gold", large = false }: { initial?: string; large?: boolean }) {
