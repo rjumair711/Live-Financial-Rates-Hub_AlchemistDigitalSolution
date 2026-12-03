@@ -32,6 +32,10 @@ export interface RawJobHealth {
   failures_24h: number
 }
 
+/** Supabase errors from network failures carry the real cause (DNS, TLS, invalid URL) in `details`. */
+const describe = (e: { message: string; details?: string | null; hint?: string | null }) =>
+  [e.message, e.details, e.hint].filter(Boolean).join(" — ").slice(0, 500)
+
 const num = (v: unknown): number | null => (v === null || v === undefined ? null : Number(v))
 
 function normalizeRate(r: Record<string, unknown>): MarketRate {
