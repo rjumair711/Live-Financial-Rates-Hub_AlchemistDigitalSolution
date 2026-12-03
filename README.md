@@ -4,7 +4,7 @@ Production-grade **financial data aggregation engine + REST API + market rates p
 
 Built with **Next.js 16 (App Router) · TypeScript · Tailwind CSS · Recharts · Supabase (PostgreSQL) · cheerio**.
 
-> **Live deployment:** `https://<your-deployment>.vercel.app` *(replace after deploying — see [Deployment](#deployment))*
+> **Live deployment:** https://marketpulse-live-rates-hub.vercel.app  ·  **Ticker widget:** https://marketpulse-live-rates-hub.vercel.app/widget/ticker?theme=dark
 
 | Category | International | Pakistan |
 |---|---|---|
@@ -199,7 +199,7 @@ All endpoints return JSON, send `Access-Control-Allow-Origin: *`, answer `OPTION
 Manual refresh:
 
 ```bash
-curl -X POST "https://<your-deployment>.vercel.app/api/cron/sync?tier=all" \
+curl -X POST "https://marketpulse-live-rates-hub.vercel.app/api/cron/sync?tier=all" \
   -H "Authorization: Bearer $CRON_SECRET"
 ```
 
@@ -211,7 +211,7 @@ Copy-paste this into any website (ideally right below the masthead):
 
 ```html
 <iframe
-  src="https://<your-deployment>.vercel.app/widget/ticker?theme=dark"
+  src="https://marketpulse-live-rates-hub.vercel.app/widget/ticker?theme=dark"
   width="100%" height="44"
   style="border:0;overflow:hidden;display:block"
   scrolling="no" loading="lazy"
