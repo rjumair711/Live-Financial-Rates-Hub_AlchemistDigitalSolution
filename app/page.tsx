@@ -1,6 +1,5 @@
-import { Suspense } from "react"
-import MarketPulse from "@/components/market-pulse"
+import PortalPage from "@/components/portal/portal-page"
 
-export default function Page() {
-  return <Suspense fallback={<main className="loading-screen">Loading MarketPulse…</main>}><MarketPulse /></Suspense>
-}
+export const dynamic = "force-dynamic"
+
+export default PortalPage

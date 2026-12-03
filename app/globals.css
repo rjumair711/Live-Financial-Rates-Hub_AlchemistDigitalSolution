@@ -9,3 +9,22 @@
 @media(max-width:800px){.wrap{width:calc(100% - 32px)}.header-main{min-height:59px}.primary-nav{display:none;position:absolute;top:59px;left:0;right:0;height:auto;padding:10px 16px 16px;background:var(--card);border-bottom:1px solid var(--border);margin:0;flex-wrap:wrap;gap:5px}.primary-nav.nav-open{display:flex}.primary-nav a{height:37px;padding:0 10px;border-radius:4px}.primary-nav a.active:after{display:none}.primary-nav a.active{background:#edf2ff;color:var(--blue)}.header-time{display:none}.mobile-menu{display:grid}.header-actions{gap:2px}.status-trigger{margin-left:2px}.ticker-label{padding:0 10px}.ticker-item{padding:0 12px}.page-main{padding-top:22px}.page-intro{align-items:flex-start}.intro-meta{flex-direction:column;align-items:flex-end;gap:8px;text-align:right}.content-grid{grid-template-columns:1fr}.side-stack{display:grid;grid-template-columns:1fr 1fr}.metals-grid{grid-template-columns:1fr;gap:8px}.metal-intl{border-right:0;border-bottom:1px solid var(--border);padding:0 0 9px}.metals-panel{padding:15px 14px 0}.stock-summary{flex-wrap:wrap}.stock-summary>small{margin-left:0}.footer-grid{grid-template-columns:1fr 1fr;gap:23px}.embed-layout{grid-template-columns:1fr}.chart-large .chart-wrap{height:270px}}
 @media(max-width:560px){.wrap{width:calc(100% - 24px)}.brand{font-size:17px}.brand-icon{height:27px;width:27px}.header-actions .icon-btn{width:31px}.status-trigger{border:0}.status-trigger .live-dot{box-shadow:none}.demo-banner{font-size:9px}.page-intro{display:block;margin-bottom:16px}.page-intro h1{font-size:23px}.intro-meta{margin-top:12px;flex-direction:row;align-items:center;justify-content:space-between;text-align:left}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary-card{padding:11px;min-height:127px}.asset-meta b{font-size:10px}.summary-value{font-size:18px}.summary-absolute{display:none}.sparkline{width:40px}.category-stats{grid-template-columns:1fr 1fr}.category-stats .summary-card:last-child:nth-child(odd){grid-column:span 2}.panel-heading h2{font-size:14px}.metals-panel{padding:13px 11px 0}.metal-row{gap:7px}.metal-price{font-size:10px}.metal-row .change{font-size:9px}.metal-local th,.metal-local td{padding-left:5px;padding-right:5px;font-size:9px}.metal-local th{font-size:8px}.content-grid{gap:9px}.chart-panel{padding:14px 12px 11px}.chart-controls{gap:5px}.chart-controls select{max-width:94px;padding:6px;font-size:9px}.chart-wrap{height:180px}.side-stack{grid-template-columns:1fr}.dual-panels{grid-template-columns:1fr;gap:9px}.table-panel{padding:13px 11px 0}.table-panel .panel-heading{align-items:flex-start}.table-panel .table-search{padding:6px}.table-search input{width:75px}.table-panel td{padding:9px 7px}.stock-summary{gap:9px}.stock-summary strong{font-size:18px}.stock-summary .open-badge{margin-left:auto}.footer-grid{gap:20px}.footer-grid>div:last-child{grid-column:span 2}.disclaimer{line-height:1.5}.calculator-page-grid{grid-template-columns:1fr}.calculator-page-grid .calculator-panel{padding:15px}.chart-large .chart-wrap{height:230px}.embed-preview,.embed-code{padding:14px}.convert-fields{grid-template-columns:1fr 1fr 32px 1fr;gap:6px}.calc-result>b{font-size:16px}.search-results>a{padding:9px}.ticker-item{gap:6px;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---- live-data additions ---- */
+.demo-pill.live{background:#e7f6ee;color:#15803d}
+.dark .demo-pill.live{background:#14321f;color:#5ee08f}
+.live-dot.warn,.feed-indicator.warn{background:#d97706;box-shadow:0 0 0 3px #d977061f}
+.live-dot.fail,.feed-indicator.fail{background:#dc2626;box-shadow:0 0 0 3px #dc26261f}
+.feed-state.warn{color:#b45309}
+.feed-state.fail{color:var(--red)}
+.feed-error{color:var(--red)!important;word-break:break-word}
+.drawer-note a{color:var(--blue);text-decoration:underline}
+.ticker-item .flat{color:#94a3b8}
+a.ticker-label{text-decoration:none}
+a.ticker-label:hover{color:#fff}
+.widget-light .ticker-item .flat{color:#64748b}
+html:has(.widget-page),body:has(.widget-page){background:transparent;margin:0;overflow:hidden}
+.widget-page{min-height:0;height:100vh;display:flex;align-items:stretch}
+.chart-wrap .empty-state{height:100%;display:grid;place-items:center;text-align:center;padding:0 24px}
+.card-updated{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.table-panel td.muted{max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

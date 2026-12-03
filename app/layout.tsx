@@ -3,9 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'MarketPulse — Financial & Market Rates',
-  description: 'International and Pakistan market rates for gold, currencies, petroleum, crypto and the PSX. Frontend demo with illustrative data.',
-  generator: 'v0.app',
+  title: 'MarketPulse — Live Gold, PKR, Fuel, Crypto & PSX Rates',
+  description: 'Live international and Pakistan market rates: gold & silver (Sarafa 24K/22K/21K/18K), PKR interbank & open-market FX, petroleum, crypto and the PSX KSE-100. REST API + embeddable ticker.',
   icons: {
     icon: [
       {
@@ -39,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
