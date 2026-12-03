@@ -69,25 +69,25 @@ class SupabaseRepository implements Repository {
 
   async getLatest() {
     const { data, error } = await this.db.from("latest_rates").select("*").order("category").order("sort_order")
-    if (error) throw new Error(`latest_rates read failed: ${error.message}`)
+    if (error) throw new Error(`latest_rates read failed: ${describe(error)}`)
     return (data ?? []).map(normalizeRate)
   }
 
   async upsertLatest(rows: MarketRate[]) {
     if (!rows.length) return
     const { error } = await this.db.from("latest_rates").upsert(rows, { onConflict: "id" })
-    if (error) throw new Error(`latest_rates upsert failed: ${error.message}`)
+    if (error) throw new Error(`latest_rates upsert failed: ${describe(error)}`)
   }
 
   async insertHistory(rows: { rate_id: string; price_usd: number | null; price_pkr: number | null; recorded_at: string }[]) {
     if (!rows.length) return
     const { error } = await this.db.from("rate_history").insert(rows)
-    if (error) throw new Error(`rate_history insert failed: ${error.message}`)
+    if (error) throw new Error(`rate_history insert failed: ${describe(error)}`)
   }
 
   async getReference24h() {
     const { data, error } = await this.db.rpc("rate_reference_24h")
-    if (error) throw new Error(`rate_reference_24h failed: ${error.message}`)
+    if (error) throw new Error(`rate_reference_24h failed: ${describe(error)}`)
     const map = new Map<string, { price_usd: number | null; price_pkr: number | null; recorded_at: string }>()
     for (const r of (data ?? []) as Record<string, unknown>[]) {
       map.set(String(r.rate_id), { price_usd: num(r.price_usd), price_pkr: num(r.price_pkr), recorded_at: String(r.recorded_at) })
@@ -101,7 +101,7 @@ class SupabaseRepository implements Repository {
       p_days: days,
       p_bucket_minutes: bucketMinutesFor(days),
     })
-    if (error) throw new Error(`rate_history_bucketed failed: ${error.message}`)
+    if (error) throw new Error(`rate_history_bucketed failed: ${describe(error)}`)
     return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
       t: new Date(String(r.bucket)).toISOString(),
       price_usd: num(r.price_usd),
@@ -112,12 +112,12 @@ class SupabaseRepository implements Repository {
   async insertLogs(rows: ScraperLog[]) {
     if (!rows.length) return
     const { error } = await this.db.from("scraper_logs").insert(rows)
-    if (error) throw new Error(`scraper_logs insert failed: ${error.message}`)
+    if (error) throw new Error(`scraper_logs insert failed: ${describe(error)}`)
   }
 
   async getJobHealthRows() {
     const { data, error } = await this.db.rpc("scraper_health")
-    if (error) throw new Error(`scraper_health failed: ${error.message}`)
+    if (error) throw new Error(`scraper_health failed: ${describe(error)}`)
     return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
       job_name: String(r.job_name),
       last_run_at: String(r.last_run_at),
