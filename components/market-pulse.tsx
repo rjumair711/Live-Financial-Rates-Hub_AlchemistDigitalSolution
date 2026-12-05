@@ -204,8 +204,8 @@ function PerformanceChart({ initial = "gold-intl-oz", large = false }: { initial
   const data = useMemo(
     () =>
       (points ?? [])
-        .map((p) => ({ t: p.t, value: p[asset.field] }))
-        .filter((p): p is { t: string; value: number } => p.value != null),
+        .map((p) => ({ t: Date.parse(p.t), value: p[asset.field] }))
+        .filter((p): p is { t: number; value: number } => p.value != null && Number.isFinite(p.t)),
     [points, asset.field],
   )
   const live = byId.get(asset.id)
@@ -214,8 +214,16 @@ function PerformanceChart({ initial = "gold-intl-oz", large = false }: { initial
   const delta = current != null && first != null ? current - first : 0
   const down = delta < 0
   const color = down ? "#dc2626" : asset.color
-  const tickFmt = (t: string) =>
-    new Date(t).toLocaleDateString("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "short", ...(days <= 2 ? { hour: "2-digit" } : {}) })
+  // Show clock time when the collected history is short, otherwise every tick would read the same date.
+  const spanMs = data.length > 1 ? data[data.length - 1].t - data[0].t : 0
+  const showTime = spanMs <= 2 * 86_400_000
+  const tickFmt = (t: number) =>
+    new Date(t).toLocaleString("en-GB", {
+      timeZone: "Asia/Karachi",
+      day: "numeric",
+      month: "short",
+      ...(showTime ? { hour: "2-digit", minute: "2-digit", hour12: false } : {}),
+    })
   return (
     <section className={`panel chart-panel ${large ? "chart-large" : ""}`}>
       <div className="panel-heading">
@@ -245,15 +253,15 @@ function PerformanceChart({ initial = "gold-intl-oz", large = false }: { initial
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 5" vertical={false} stroke="var(--grid)" />
-              <XAxis dataKey="t" axisLine={false} tickLine={false} tick={{ fill: "#8490a2", fontSize: 11 }} tickFormatter={tickFmt} minTickGap={28} />
+              <XAxis dataKey="t" type="number" scale="time" domain={["dataMin", "dataMax"]} axisLine={false} tickLine={false} tick={{ fill: "#8490a2", fontSize: 11 }} tickFormatter={tickFmt} minTickGap={28} />
               <YAxis domain={["auto", "auto"]} axisLine={false} tickLine={false} tick={{ fill: "#8490a2", fontSize: 10 }} tickFormatter={(v) => Number(v).toLocaleString()} width={70} />
               <Tooltip
                 contentStyle={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 6, color: "var(--ink)" }}
-                labelFormatter={(t) => pktDateTime(String(t))}
+                labelFormatter={(t) => pktDateTime(new Date(Number(t)).toISOString())}
                 formatter={(v) => [`${asset.prefix}${Number(v).toLocaleString(undefined, { maximumFractionDigits: 2 })}`, asset.label]}
                 labelStyle={{ color: "var(--muted)" }}
               />
-              <Area type="monotone" dataKey="value" stroke={color} strokeWidth={2.2} fill={`url(#fill-${asset.id})`} activeDot={{ r: 4, strokeWidth: 0 }} />
+              <Area type="linear" dataKey="value" stroke={color} strokeWidth={2.2} fill={`url(#fill-${asset.id})`} dot={data.length <= 40 ? { r: 2, strokeWidth: 0, fill: color } : false} activeDot={{ r: 4, strokeWidth: 0 }} />
             </AreaChart>
           </ResponsiveContainer>
         )}
